@@ -39,22 +39,36 @@ To run or inspect the project directly without any hassle, use the links below:
 - **Input Image Dimensions:** `224 × 224 × 3` (RGB)
 - **Sample Classes:** *Monarch*, *Southern Dogface*, *Adonis*, *Brown Siproeta*, *Green Celled Cattleheart*, and 70 more.
 
-| `filename` | `label` | `label_encoded` |
-| :--- | :--- | :---: |
-| `Image_1.jpg` | `SOUTHERN DOGFACE` | `66` |
-| `Image_2.jpg` | `ADONIS` | `0` |
-| `Image_3.jpg` | `BROWN SIPROETA` | `12` |
-| `Image_4.jpg` | `MONARCH` | `44` |
-| `Image_5.jpg` | `GREEN CELLED CATTLEHEART` | `33` |
 
 ---
 
 ## 🧠 Model Architecture & Workflow
 
-```text
+text
 [archive.zip] ──▶ [Extract & Load CSV] ──▶ [Label Encoding (0-74)] ──▶ [Resize 224×224 RGB]
                                                                                │
 [75-Class Softmax Output] ◀── [Dense + Dropout + GlobalAvgPool2D] ◀── [MobileNetV2 + Augmentation]
 
 Butterfly model - https://drive.google.com/drive/folders/1jyiya0IboU6vkIQDixn4VrGIf1NkuzSL?usp=drive_link
 
+
+┌─────────────────────┬─────────────────────┬─────────────────────┐
+│   [Butterfly Img]   │   [Butterfly Img]   │   [Butterfly Img]   │
+│  True: MONARCH      │  True: ADONIS       │  True: DOGFACE      │
+│  Pred: MONARCH ✅   │  Pred: ADONIS ✅    │  Pred: DOGFACE ✅   │
+└─────────────────────┴─────────────────────┴─────────────────────┘
+
+Butterfly-Image-Classification/
+├── butterflys.ipynb      # Complete Colab/Jupyter notebook
+├── archive.zip           # Zipped dataset (Images + Training_set.csv)
+└── README.md             # Project documentation
+
+
+
+👨‍💻 Author
+
+> Yousa Tamzid Zishan
+
+🦋Project Folder: Google Drive Link
+
+🦋Domain: Machine Learning & Computer Vision
